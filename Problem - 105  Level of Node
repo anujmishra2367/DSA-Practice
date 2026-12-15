@@ -1,0 +1,25 @@
+class Solution {
+  public:
+    int nodeLevel(vector<vector<int>> &adj, int x) {
+      // code here
+      int n = adj.size();
+      vector<bool> visited(n, false);
+      queue<pair<int, int>> q;
+      q.push({0, 0});
+      visited[0] = true;
+
+      while (!q.empty()) {
+        int node = q.front().first, step = q.front().second;
+        q.pop();
+        if (node == x)
+          return step;
+        for (int &next : adj[node]) {
+          if (!visited[next]) {
+            q.push({next, step + 1});
+            visited[next] = true;
+          }
+        }
+      }
+      return -1;
+    }
+};
